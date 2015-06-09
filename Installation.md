@@ -34,7 +34,7 @@ Remplacez les constantes (**IP**, **PORT**, **USERNAME**, **PASSWORD**) par vos 
 
 ## Fonctionnement
 
-Pour plus d'explication sur le fonctionnement de l'api voir la page fonctionnement.
+Pour plus d'explication sur le fonctionnement de l'api voir la page [fonctionnement](https://github.com/CENSIG/api/wiki/Fonctionnement).
 
 # Création du container
 
