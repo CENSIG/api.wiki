@@ -34,14 +34,7 @@ Remplacez les constantes (**IP**, **PORT**, **USERNAME**, **PASSWORD**) par vos 
 
 ## Fonctionnement
 
-De base, l'api utilise la base de donnée **sicen** pour fonctionner. Cette dernière possède les schémas suivant:
-
-| Schéma     | Table              | Description                      |
-|------------|--------------------|----------------------------------|
-| inpn       | taxref_v8          | Données sur les taxons           |
-| saisie     | saisie_observation |             |
-| export     | grille_10km        |             |
-| ign_geofla | commune            |             |
+Pour plus d'explication sur le fonctionnement de l'api voir la page fonctionnement.
 
 # Création du container
 
