@@ -8,7 +8,7 @@ Afin de faciliter les tests et dans une optique d'harmonisation des environnemen
 
 ### Récupérer l'image
 
-Une fois l'installation terminé, récupérez l'image contenant les programmes nécessaires à l'exécution de l'api. Pour cela, exécutez dans un terminal:
+Une fois l'installation terminée, récupérez l'image contenant les programmes nécessaires à l'exécution de l'api. Pour cela, exécutez dans un terminal:
 
 `sudo docker pull sicenlr/rest-api`
 
