@@ -5,9 +5,9 @@ De base, l'api utilise la base de donnée **sicen** pour fonctionner. Les schém
 | Schéma     | Table              | Description                      |
 |------------|--------------------|----------------------------------|
 | inpn       | taxref_v8          | Données sur les taxons           |
-| saisie     | saisie_observation | Données sur les observations		 |
+| saisie     | saisie_observation | Données sur les observations     |
 | export     | grille_10km        | Grille 10km											 |
-| ign_geofla | commune            | Limite des communes							 |
+| ign_geofla | commune            | Limite des communees|
 
 Les requêtes sont déclarées dans le fichier `ebean-orm.xml` dans le répertoire `conf/META-INF/`. La structure
 du xml est la suivante:
@@ -37,7 +37,7 @@ direct une classe Java (un modèle) en JSON.
 
 Pour le moment, voici un listing des uris que gère l'api:
 
-| Uri																 | Description													 |
+|Uri|Description|
 |------------------------------------|---------------------------------------|
 | /apiv1/taxon/:cdnom/informations   | Informations sur le taxon						 |
 | /apiv1/taxon/:cdnom/geojson			   | Geojson du taxon (suivant une emprise)|
