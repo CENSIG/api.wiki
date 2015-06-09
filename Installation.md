@@ -29,7 +29,7 @@ db.default.logStatements=true
 ```
 
 Remplacez les constantes (**IP**, **PORT**, **USERNAME**, **PASSWORD**) par vos informations.
-> De base, l'api fonctionne avec la base de donnée **sicen**
+> /!\ De base, l'api fonctionne avec la base de donnée **sicen**
 
 ***
 
