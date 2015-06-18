@@ -102,7 +102,9 @@ variables d'environnement de votre container.
 
 Assurez-vous d'avoir un container (de l'image qui contient PostgreSql) démarré sur votre ordinateur puis tapez la commande:
 
-`sudo docker run --name api --link le_nom_de_votre_container:alias_de_votre_container -it -p 9000:9000 -v /chemin/absolu/vers/repertoire/api:/api sicenlr/rest-api:latest activator run`
+```bash
+sudo docker run --name api --link le_nom_de_votre_container:alias_de_votre_container -it -p 9000:9000 -v /chemin/absolu/vers/repertoire/api:/api sicenlr/rest-api:latest activator run
+```
 
 * **docker run**: Il s'agit de la commande pour créer et exécuter un container
 * **--name**: Le nom (alias) donné au container
