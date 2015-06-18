@@ -67,7 +67,9 @@ Pour créer le container de l'api, ouvrez un terminal et exécutez:
 Le but est de lié le container postgres avec le futur container de l'api. Avant cela, on va récupérer le nom des variables d'environnement
 exposées par le container postgres sur le container de l'api. Tapez la commande suivante:
 
-`sudo docker run --rm --link le_nom_de_votre_container:alias_de_votre_container sicenlr/rest-api env`. Par exemple, si je tape la commande:
+`sudo docker run --rm --link le_nom_de_votre_container:alias_de_votre_container sicenlr/rest-api env`
+
+Par exemple, si je tape la commande:
 
 `sudo docker run --rm --link db:db sicenlr/rest-api env`
 
@@ -86,8 +88,9 @@ JAVA_VERSION=7u75
 JAVA_DEBIAN_VERSION=7u75-2.5.4-2
 HOME=/root
 ```
-> Notez bien que l'alias que vous donnez au container lié et utilisé en préfixe de certaines variables
-d'environnements. Ici `db` devient `DB`. Ouvrez le fichier `database.conf` et remplacez:
+> Notez bien que l'alias que vous donnez au container lié et utilisé en préfixe de certaines variables d'environnements. Ici `db` devient `DB`.
+
+Ouvrez le fichier `database.conf` et remplacez:
 
 * **VARIABLE_ENV_IP** par **DB_PORT_5432_TCP_ADDR**
 * **VARIABLE_ENV_PORT** par **DB_PORT_5432_TCP_PORT**
