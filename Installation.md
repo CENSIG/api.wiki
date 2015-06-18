@@ -28,7 +28,20 @@ db.default.password="PASSWORD"
 db.default.logStatements=true
 ```
 
-Remplacez les constantes (**IP**, **PORT**, **USERNAME**, **PASSWORD**) par vos informations.
+Remplacez les constantes (**IP**, **PORT**, **USERNAME**, **PASSWORD**) par vos informations. Cependant,
+si votre base de données (postgresql) est contenu dans un container alors veuillez ajouter les lignes suivantes
+(de manière provisoire).
+
+```bash
+db.default.driver=org.postgresql.Driver
+db.default.url="jdbc:postgresql://${?VARIABLE_ENV_IP}:${?VARIABLE_ENV_PORT}/sicen"
+db.default.user="USERNAME"
+db.default.password="PASSWORD"
+db.default.logStatements=true
+```
+
+Les constantes **VARIABLE_ENV_IP** et **VARIABLE_ENV_PORT** sont, dans ce cas précis, des variables d'environnement du container docker.
+
 > /!\ De base, l'api fonctionne avec la base de donnée **sicen**
 
 ***
@@ -37,14 +50,60 @@ Remplacez les constantes (**IP**, **PORT**, **USERNAME**, **PASSWORD**) par vos 
 
 Pour plus d'explication sur le fonctionnement de l'api voir la page [fonctionnement](https://github.com/CENSIG/api/wiki/Fonctionnement).
 
-# Création du container
+# Création du container de l'API
 
-Un container Docker est une sorte d'instance d'une image. Pour créer le container de l'api, ouvrez un terminal et exécutez:
+Un container Docker est une sorte d'instance d'une image. 
+
+## Ma base de donnée (PostgreSql) n'est pas dans un container Docker
+
+Pour créer le container de l'api, ouvrez un terminal et exécutez:
 
 `sudo docker run --name api -it -p 9000:9000 -v /chemin/absolu/vers/repertoire/api:/api sicenlr/rest-api:latest activator run`
 
+## Ma base de donnée (PostgreSql) est dans un container Docker
+
+### Je veux voir les variables d'environnement de mon container
+
+Le but est de lié le container postgres avec le futur container de l'api. Avant cela, on va récupérer le nom des variables d'environnement
+exposées par le container postgres sur le container de l'api. Tapez la commande suivante:
+
+`sudo docker run --rm --link le_nom_de_votre_container:alias_de_votre_container sicenlr/rest-api env`. Par exemple, si je tape la commande:
+
+`sudo docker run --rm --link db:db sicenlr/rest-api env`
+
+J'obtiens le résultat suivant:
+
+```bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/activator
+HOSTNAME=bffa968ef665
+DB_PORT=tcp://172.17.0.2:5432
+DB_PORT_5432_TCP=tcp://172.17.0.2:5432
+DB_PORT_5432_TCP_ADDR=172.17.0.2
+DB_PORT_5432_TCP_PORT=5432
+DB_PORT_5432_TCP_PROTO=tcp
+DB_NAME=/mad_kirch/db
+JAVA_VERSION=7u75
+JAVA_DEBIAN_VERSION=7u75-2.5.4-2
+HOME=/root
+```
+> Notez bien que l'alias que vous donnez au container lié et utilisé en préfixe de certaines variables
+d'environnements. Ici `db` devient `DB`. Ouvrez le fichier `database.conf` et remplacez:
+
+* **VARIABLE_ENV_IP** par **DB_PORT_5432_TCP_ADDR**
+* **VARIABLE_ENV_PORT** par **DB_PORT_5432_TCP_PORT**
+
+### Je connaît les variables d'environnement de mon container.
+
+Remplacez dans le fichier `database.conf` les constantes **VARIABLE_ENV_IP** et **VARIABLE_ENV_PORT** par les
+variables d'environnement de votre container.
+
+Assurez-vous d'avoir un container (de l'image qui contient PostgreSql) démarré sur votre ordinateur puis tapez la commande:
+
+`sudo docker run --name api --link le_nom_de_votre_container:alias_de_votre_container -it -p 9000:9000 -v /chemin/absolu/vers/repertoire/api:/api sicenlr/rest-api:latest activator run`
+
 * **docker run**: Il s'agit de la commande pour créer et exécuter un container
 * **--name**: Le nom (alias) donné au container
+* **--link**: Ici, on crée un lien entre le container de l'api et celui de la base de donnée (si votre base est dans un container). Cette commande prend un paramètre de la forme **<nom_du_container>:<alias>**. Le **nom_du_container** est le nom que vous avez donné au container qui contient PostgreSql. L'alias sera utilisé pour certaines variable d'environnement.
 * **-it**: Il s'agit des options **-i** (interactive) et **-t** (tty). Cela permet d'obtenir dans la sortie standard du terminal les messages du container.
 * **-p 9000:9000**: Il s'agit du port utilisé par la machine hôte et du port écouté par le container.
 * **-v /chemin/absolu/vers/repertoire/api:/api**: Cette commande permet de monter un volume au sein du container. On indique d'abord le chemin absolu vers le répertoire que l'on souhaite monter (qui se trouve sur la machine hôte). Le contenu du répertoire sera monté dans le répertoire **/api** du container.
@@ -57,6 +116,8 @@ Le dernier paramètre est un peu particulier. En fait, il s'agit d'une commande 
 `[info] play - Listening for HTTP on /0:0:0:0:0:0:0:0:9000`
 
 Cela signifie que le serveur est démarré et qu'il attend les requêtes.
+
+> Attention, l'api est en mode **développement**.
 
 
 
