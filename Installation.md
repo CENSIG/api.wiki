@@ -54,13 +54,13 @@ Pour plus d'explication sur le fonctionnement de l'api voir la page [fonctionnem
 
 Un container Docker est une sorte d'instance d'une image. 
 
-## Ma base de donnée (PostgreSql) n'est pas dans un container Docker
+## Ma base de données (PostgreSql) n'est pas dans un container Docker
 
 Pour créer le container de l'api, ouvrez un terminal et exécutez:
 
 `sudo docker run --name api -it -p 9000:9000 -v /chemin/absolu/vers/repertoire/api:/api sicenlr/rest-api:latest activator run`
 
-## Ma base de donnée (PostgreSql) est dans un container Docker
+## Ma base de données (PostgreSql) est dans un container Docker
 
 ### Je veux voir les variables d'environnement de mon container
 
