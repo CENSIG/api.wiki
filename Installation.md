@@ -50,12 +50,15 @@ Les constantes **VARIABLE_ENV_IP** et **VARIABLE_ENV_PORT** sont, dans ce cas pr
 
 Pour plus d'explication sur le fonctionnement de l'api voir la page [fonctionnement](https://github.com/CENSIG/api/wiki/Fonctionnement).
 
-# Création du container de l'API
+# Création du container de l'API (mode développement)
 
 Un container Docker est une sorte d'instance d'une image. 
 
 ## Ma base de données (PostgreSql) n'est pas dans un container Docker
 
+Dans un premier temps, modifier l'accès à la base de donnée dans le fichier `database.conf`.
+Supprimez **${?VARIABLE_ENV_IP}** et **${?VARIABLE_ENV_PORT}** par l'ip et le port de votre
+base de donnée. Renseignez également l'utilisateur et le mot de passe.
 Pour créer le container de l'api, ouvrez un terminal et exécutez:
 
 `sudo docker run --name api -it -p 9000:9000 -v /chemin/absolu/vers/repertoire/api:/api sicenlr/rest-api:latest activator run`
@@ -123,6 +126,64 @@ Le dernier paramètre est un peu particulier. En fait, il s'agit d'une commande 
 Cela signifie que le serveur est démarré et qu'il attend les requêtes.
 
 > Attention, l'api est en mode **développement**.
+
+# Création du container de l'API (mode production)
+
+## Ma base de données (PostgreSql) n'est pas dans un container Docker
+
+Dans un premier temps, modifier l'accès à la base de donnée dans le fichier `database.conf`.
+Supprimez **${?VARIABLE_ENV_IP}** et ${?VARIABLE_ENV_PORT} par l'ip et le port de votre
+base de donnée. Renseignez également l'utilisateur et le mot de passe.
+
+## Ma base de données (PostgreSql) est dans un container Docker
+
+### Je veux voir les variables d'environnement de mon container
+
+Pour cette partie, vous pouvez utiliser la procédure du mode [développement](#ma-base-de-donnees-(postgresql)-est-dans-un-container-docker).
+
+### Je connaît les variables d'environnement de mon container.
+
+Remplacez dans le fichier `database.conf` les constantes **VARIABLE_ENV_IP** et **VARIABLE_ENV_PORT** par les
+variables d'environnement de votre container.
+
+## Création du snapchot
+
+Le snapshot est, en fait, une archive qui contient une version compilé du programme (de l'api). Pour créer, le snapshot, tapez la commande suivante (en changeant le chemin vers les sources):
+
+```bash
+sudo docker run --rm -v /chemin/vers/dossier/api:/api sicenlr/rest-api activator dist
+```
+
+Une fois la compilation terminé, le programme a crée l'archive dans le répertoire `target/universal/`.
+Déplacez cette archive, par exemple dans le répertoire où se situe le dossier `api/`, puis dézippez l'archive
+et renommez le dossier `api-dist`.
+
+## Création du container de production
+
+## Ma base de données (PostgreSql) n'est pas dans un container Docker
+
+Tapez la commande (en changeant le chemin vers les sources):
+
+```bash
+sudo docker run --name api_prod -d -p 9000:9000 -v /chemin/vers/dossier/api-dist:/api sicenlr/rest-api ./bin/app -Dconfig.resource=prod.conf
+```
+
+## Ma base de données (PostgreSql) est dans un container Docker
+
+> Assurez-vous que votre container de base de donnée soit actif
+
+Il faut donc lié la base de donnée et le container de l'api. Tapez la commande (en changeant
+le chemin vers les sources et le nom du container qui contient la base de donnée):
+
+```bash
+sudo docker run --name api_prod --link <nom-du-container-bdd>:<alias> -d -p 9000:9000 -v /chemin/vers/dossier/api-dist:/api ./bin/app -Dconfig.resource=prod.conf
+```
+
+L'api démarre grâce à l'exécution de la commande: `./bin/app -Dconfig.resource=prod.conf`
+L'exécutable `./bin/app` est un simple fichier `bash` qui exécute l'application. Le paramètre
+`-Dconfig.resource` permet de spécifier un fichier de configuration qui sera utilisé par l'application.
+
+
 
 
 
